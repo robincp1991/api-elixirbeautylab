@@ -71,7 +71,7 @@ openapi.route("/api/v1/services", servicesRouter);
 openapi.route("/api/v1/faqs", faqsRouter);
 openapi.route("/api/v1/business-hours", businessHoursRouter);
 openapi.route("/api/v1/gallery", galleryRouter);
-openapi.route("/api/v1/messages", messagesRouter);
+openapi.route("/api/v1/messages", fromHono(messagesRouter));
 openapi.post("/api/v1/auth/bootstrap-admin", BootstrapAdmin);
 openapi.post("/api/v1/admin/clients", CreateClient);
 
