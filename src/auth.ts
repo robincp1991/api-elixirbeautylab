@@ -8,7 +8,13 @@ export function createAuth(env: AuthBindings, allowSignup = false) {
 		baseURL: env.BETTER_AUTH_URL,
 		secret: env.BETTER_AUTH_SECRET,
 		database: env.DB,
-		trustedOrigins: [env.ADMIN_ORIGIN],
+		trustedOrigins: [env.ADMIN_ORIGIN, env.WEB_ORIGIN, "http://localhost:4321"],
+		socialProviders: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? {
+			google: {
+				clientId: env.GOOGLE_CLIENT_ID,
+				clientSecret: env.GOOGLE_CLIENT_SECRET,
+			},
+		} : {},
 		emailAndPassword: {
 			enabled: true,
 			disableSignUp: !allowSignup,

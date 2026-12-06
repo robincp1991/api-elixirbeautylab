@@ -5,9 +5,12 @@ export type AuthBindings = {
 	BETTER_AUTH_SECRET: string;
 	BETTER_AUTH_URL: string;
 	ADMIN_ORIGIN: string;
+	WEB_ORIGIN: string;
 	ADMIN_BOOTSTRAP_TOKEN: string;
 	RESEND_API_KEY: string;
 	RESEND_FROM_EMAIL: string;
+	GOOGLE_CLIENT_ID?: string;
+	GOOGLE_CLIENT_SECRET?: string;
 };
 
 export type AppBindings = Env & AuthBindings;
