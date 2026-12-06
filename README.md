@@ -55,6 +55,19 @@ The list endpoint supports `category`, `search` (matches question or answer), `l
 
 Migration `0003_create_business_hours_table.sql` creates and seeds Monday through Sunday with the supplied initial schedule. Apply pending migrations with `pnpm exec wrangler d1 migrations apply DB --local` locally or `--remote` when deploying. Open days require a non-empty `hours` value; closed days may use an empty value.
 
+## Gallery API
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `GET` | `/api/v1/gallery` | Public; active photos only |
+| `GET` | `/api/v1/gallery/:id` | Public; active photos only |
+| `GET` | `/api/v1/gallery?include_inactive=true` | Admin only |
+| `POST` | `/api/v1/gallery` | Admin only |
+| `PUT` | `/api/v1/gallery/:id` | Admin only |
+| `DELETE` | `/api/v1/gallery/:id` | Admin only |
+
+`featured_only=true` returns only active featured photos for the home page. Migration `0004_create_gallery_table.sql` creates the D1 metadata table; image files are stored in R2 by the admin app, and `src` stores their public URLs. Apply pending migrations with `pnpm exec wrangler d1 migrations apply DB --local` locally or `--remote` when deploying.
+
 ## Local development
 
 Install dependencies with pnpm, then start the Worker:
