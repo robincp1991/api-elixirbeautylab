@@ -1,0 +1,58 @@
+# Elixir Beauty Lab API
+
+Backend API for Elixir Beauty Lab, built with Cloudflare Workers, Hono, Chanfana, Zod, and Cloudflare D1. It is independent of the public website and administrative frontend.
+
+## Services API
+
+Interactive Swagger documentation is available at `/docs`; the OpenAPI document is at `/openapi.json`.
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `GET` | `/api/v1/services` | Public; active services only |
+| `GET` | `/api/v1/services/:id` | Public; active services only |
+| `POST` | `/api/v1/services` | Returns `403` until authentication is implemented |
+| `PUT` | `/api/v1/services/:id` | Returns `403` until authentication is implemented |
+| `DELETE` | `/api/v1/services/:id` | Returns `403` until authentication is implemented |
+
+The list endpoint accepts optional `search` (matches name or description), `category`, `limit` (1–100, default 50), and `offset` (default 0). Results are ordered by `sort_order`, then `id`.
+
+Example:
+
+```text
+GET /api/v1/services?category=Facials&search=glow&limit=20&offset=0
+```
+
+Service benefits are stored as JSON in D1 and returned as a string array. No service records are seeded automatically.
+
+The D1 schema follows the Supabase columns: `name`, `slug`, `category`, `description`, `price`, `duration`, `active`, `sort_order`, `benefits`, `id`, `created_date`, `updated_date`, `created_by_id`, and `is_sample`. The `image` column was removed. IDs and slugs are text; IDs are generated when omitted. Prices are numbers without `$`, durations are integer minutes or `NULL`, booleans are stored as `0`/`1`, and benefits are JSON text.
+
+To add a row, run an `INSERT` against the local database while developing. For example:
+
+```powershell
+pnpm exec wrangler d1 execute DB --local --command "INSERT INTO services (name, slug, category, description, price, duration, active, sort_order, benefits) VALUES ('Glow Facial', 'glow-facial', 'Facials', 'Brightening facial treatment', 160, 75, 1, 1, '[\"Radiance\",\"Hydration\"]');"
+```
+
+The translated rows from the Supabase export are in [data/services.sql](/D:/+%20Robin%20Websites%20+/api-elixirbeautylab/data/services.sql). Review the translations, then load them into the local D1 database once with `pnpm exec wrangler d1 execute DB --local --file .\data\services.sql`. When you decide to populate production, use `--remote` instead of `--local`.
+
+## Local development
+
+Install dependencies with pnpm, then start the Worker:
+
+```powershell
+pnpm install
+pnpm exec wrangler dev
+```
+
+Apply migrations to the local D1 database when needed:
+
+```powershell
+pnpm exec wrangler d1 migrations apply DB --local
+```
+
+Run the Services integration tests:
+
+```powershell
+pnpm exec vitest run --config tests/vitest.config.mts tests/integration/services.test.ts
+```
+
+Apply remote migrations with `pnpm exec wrangler d1 migrations apply DB --remote` when preparing a deployment. The configured D1 database is `openapi-template-db`; its existing ID and migration history should be retained.

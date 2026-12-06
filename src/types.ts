@@ -1,0 +1,13 @@
+import type { Context } from "hono";
+
+export type AuthBindings = {
+	DB: D1Database;
+	BETTER_AUTH_SECRET: string;
+	BETTER_AUTH_URL: string;
+	ADMIN_ORIGIN: string;
+	ADMIN_BOOTSTRAP_TOKEN: string;
+};
+
+export type AppBindings = Env & AuthBindings;
+export type AppContext = Context<{ Bindings: AppBindings }>;
+export type HandleArgs = [AppContext];

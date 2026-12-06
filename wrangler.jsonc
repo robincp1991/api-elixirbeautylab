@@ -1,0 +1,20 @@
+{
+	"compatibility_date": "2025-10-08",
+	"compatibility_flags": ["nodejs_compat"],
+	"main": "src/index.ts",
+	"name": "api-elixirbeautylab",
+	"upload_source_maps": true,
+	"observability": {
+		"enabled": true
+	},
+	"vars": {
+		"BETTER_AUTH_URL": "https://api.elixirbeautylab.com",
+		"ADMIN_ORIGIN": "https://admin.elixirbeautylab.com"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_id": "384028d8-49e6-47e2-9954-36fa3492ad93"
+		}
+	]
+}

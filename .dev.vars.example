@@ -1,0 +1,4 @@
+BETTER_AUTH_SECRET=replace-with-a-random-secret-of-at-least-32-characters
+BETTER_AUTH_URL=http://localhost:8787
+ADMIN_ORIGIN=http://localhost:4321
+ADMIN_BOOTSTRAP_TOKEN=replace-with-a-one-time-random-token
