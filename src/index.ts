@@ -10,6 +10,7 @@ import { servicesRouter } from "./endpoints/services/router";
 import { faqsRouter } from "./endpoints/faqs/router";
 import { businessHoursRouter } from "./endpoints/business-hours/router";
 import { galleryRouter } from "./endpoints/gallery/router";
+import { messagesRouter } from "./endpoints/messages/router";
 import type { AppBindings } from "./types";
 
 // Start a Hono app
@@ -70,6 +71,7 @@ openapi.route("/api/v1/services", servicesRouter);
 openapi.route("/api/v1/faqs", faqsRouter);
 openapi.route("/api/v1/business-hours", businessHoursRouter);
 openapi.route("/api/v1/gallery", galleryRouter);
+openapi.route("/api/v1/messages", messagesRouter);
 openapi.post("/api/v1/auth/bootstrap-admin", BootstrapAdmin);
 openapi.post("/api/v1/admin/clients", CreateClient);
 

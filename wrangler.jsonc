@@ -9,7 +9,8 @@
 	},
 	"vars": {
 		"BETTER_AUTH_URL": "https://api.elixirbeautylab.com",
-		"ADMIN_ORIGIN": "https://admin.elixirbeautylab.com"
+		"ADMIN_ORIGIN": "https://admin.elixirbeautylab.com",
+		"RESEND_FROM_EMAIL": "Elixir Beauty Lab <hello@elixirbeautylab.com>"
 	},
 	"d1_databases": [
 		{

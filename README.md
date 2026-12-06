@@ -68,6 +68,17 @@ Migration `0003_create_business_hours_table.sql` creates and seeds Monday throug
 
 `featured_only=true` returns only active featured photos for the home page. Migration `0004_create_gallery_table.sql` creates the D1 metadata table; image files are stored in R2 by the admin app, and `src` stores their public URLs. Apply pending migrations with `pnpm exec wrangler d1 migrations apply DB --local` locally or `--remote` when deploying.
 
+## Contact messages
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `POST` | `/api/v1/messages` | Public; validates and stores contact form submissions |
+| `GET` | `/api/v1/messages` | Admin only; lists messages and sent replies |
+| `PATCH` | `/api/v1/messages/:id` | Admin only; updates status (`new`, `read`, `archived`) |
+| `POST` | `/api/v1/messages/:id/replies` | Admin only; sends a reply through Resend and records it |
+
+Migration `0005_create_messages_tables.sql` creates the inbox and reply history. To send replies, verify `elixirbeautylab.com` in Resend, create an API key, then add it to the API Worker as a secret with `pnpm exec wrangler secret put RESEND_API_KEY --name api-elixirbeautylab`. The sender is configured by `RESEND_FROM_EMAIL` in `wrangler.jsonc` and defaults to `Elixir Beauty Lab <hello@elixirbeautylab.com>`. For local sending, put `RESEND_API_KEY` in the ignored `.dev.vars` file.
+
 ## Local development
 
 Install dependencies with pnpm, then start the Worker:

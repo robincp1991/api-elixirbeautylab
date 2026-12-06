@@ -6,6 +6,8 @@ export type AuthBindings = {
 	BETTER_AUTH_URL: string;
 	ADMIN_ORIGIN: string;
 	ADMIN_BOOTSTRAP_TOKEN: string;
+	RESEND_API_KEY: string;
+	RESEND_FROM_EMAIL: string;
 };
 
 export type AppBindings = Env & AuthBindings;
