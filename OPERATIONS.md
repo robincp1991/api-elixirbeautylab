@@ -142,6 +142,8 @@ Aplicar migraciones pendientes en D1 remota:
 pnpm exec wrangler d1 migrations apply DB --remote
 ```
 
+La migración `0003_create_business_hours_table.sql` crea la tabla y carga los siete días iniciales. Después del despliegue, el admin puede actualizar el horario completo desde `/hours`; no se necesita importar un seed aparte.
+
 Cargar el archivo de servicios en D1 remota, solo después de haberlo cargado localmente y revisado:
 
 ```powershell

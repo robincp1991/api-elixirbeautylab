@@ -46,6 +46,15 @@ The translated rows from the Supabase export are in [data/services.sql](/D:/+%20
 
 The list endpoint supports `category`, `search` (matches question or answer), `limit`, `offset`, and admin-only `include_inactive=true`. Results are ordered by category, sort order, then ID. The translated FAQ rows are in `data/faqs.sql`; apply migration `0002` and load the seed once with `pnpm exec wrangler d1 migrations apply DB --local` and `pnpm exec wrangler d1 execute DB --local --file .\\data\\faqs.sql`.
 
+## Business hours API
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `GET` | `/api/v1/business-hours` | Public |
+| `PUT` | `/api/v1/business-hours` | Admin only; replaces all seven days |
+
+Migration `0003_create_business_hours_table.sql` creates and seeds Monday through Sunday with the supplied initial schedule. Apply pending migrations with `pnpm exec wrangler d1 migrations apply DB --local` locally or `--remote` when deploying. Open days require a non-empty `hours` value; closed days may use an empty value.
+
 ## Local development
 
 Install dependencies with pnpm, then start the Worker:
