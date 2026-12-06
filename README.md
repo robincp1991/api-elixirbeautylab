@@ -34,6 +34,18 @@ pnpm exec wrangler d1 execute DB --local --command "INSERT INTO services (name, 
 
 The translated rows from the Supabase export are in [data/services.sql](/D:/+%20Robin%20Websites%20+/api-elixirbeautylab/data/services.sql). Review the translations, then load them into the local D1 database once with `pnpm exec wrangler d1 execute DB --local --file .\data\services.sql`. When you decide to populate production, use `--remote` instead of `--local`.
 
+## FAQs API
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `GET` | `/api/v1/faqs` | Public; active FAQs only |
+| `GET` | `/api/v1/faqs/:id` | Public; active FAQs only |
+| `POST` | `/api/v1/faqs` | Admin only |
+| `PUT` | `/api/v1/faqs/:id` | Admin only |
+| `DELETE` | `/api/v1/faqs/:id` | Admin only |
+
+The list endpoint supports `category`, `search` (matches question or answer), `limit`, `offset`, and admin-only `include_inactive=true`. Results are ordered by category, sort order, then ID. The translated FAQ rows are in `data/faqs.sql`; apply migration `0002` and load the seed once with `pnpm exec wrangler d1 migrations apply DB --local` and `pnpm exec wrangler d1 execute DB --local --file .\\data\\faqs.sql`.
+
 ## Local development
 
 Install dependencies with pnpm, then start the Worker:

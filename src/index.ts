@@ -7,6 +7,7 @@ import { createAuth } from "./auth";
 import { BootstrapAdmin } from "./endpoints/auth/bootstrapAdmin";
 import { CreateClient } from "./endpoints/auth/createClient";
 import { servicesRouter } from "./endpoints/services/router";
+import { faqsRouter } from "./endpoints/faqs/router";
 import type { AppBindings } from "./types";
 
 // Start a Hono app
@@ -64,6 +65,7 @@ const openapi = fromHono(app, {
 
 // Register versioned public API routes
 openapi.route("/api/v1/services", servicesRouter);
+openapi.route("/api/v1/faqs", faqsRouter);
 openapi.post("/api/v1/auth/bootstrap-admin", BootstrapAdmin);
 openapi.post("/api/v1/admin/clients", CreateClient);
 

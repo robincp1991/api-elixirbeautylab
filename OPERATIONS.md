@@ -54,6 +54,15 @@ El archivo `data/services.sql` contiene los 15 registros traducidos. Cárgalos u
 pnpm exec wrangler d1 execute DB --local --file .\data\services.sql
 ```
 
+## Cargar FAQs en D1 local
+
+Aplica la migración `0002_create_faqs_table.sql` y carga una vez el seed traducido `data/faqs.sql` (incluye los IDs de origen):
+
+```powershell
+pnpm exec wrangler d1 migrations apply DB --local
+pnpm exec wrangler d1 execute DB --local --file .\data\faqs.sql
+```
+
 Para comprobar el total:
 
 ```powershell
