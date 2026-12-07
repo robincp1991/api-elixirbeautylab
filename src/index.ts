@@ -31,6 +31,55 @@ app.get("/api/v1/auth/providers", (c) => c.json({
 	result: { google: Boolean(c.env.GOOGLE_CLIENT_ID && c.env.GOOGLE_CLIENT_SECRET) },
 }));
 
+app.post("/api/v1/auth/continue", async (c) => {
+	let input: { name?: unknown; email?: unknown; password?: unknown; callbackURL?: unknown };
+	try { input = await c.req.json() as typeof input; }
+	catch { return c.json({ success: false, code: "INVALID_INPUT" }, 400); }
+	const email = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
+	const password = typeof input.password === "string" ? input.password : "";
+	const name = typeof input.name === "string" ? input.name.trim() : "";
+	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || password.length < 8 || password.length > 128) {
+		return c.json({ success: false, code: "INVALID_INPUT" }, 422);
+	}
+	let callbackURL: string;
+	try {
+		const parsedCallback = new URL(typeof input.callbackURL === "string" ? input.callbackURL : c.env.WEB_ORIGIN);
+		if (![c.env.WEB_ORIGIN, "http://localhost:4321"].includes(parsedCallback.origin)) {
+			return c.json({ success: false, code: "INVALID_CALLBACK" }, 422);
+		}
+		callbackURL = parsedCallback.toString();
+	} catch {
+		return c.json({ success: false, code: "INVALID_CALLBACK" }, 422);
+	}
+
+	const existingUser = await c.env.DB.prepare("SELECT id FROM user WHERE lower(email) = lower(?) LIMIT 1")
+		.bind(email).first<{ id: string }>();
+	if (!existingUser && name.length < 2) return c.json({ success: false, code: "NAME_REQUIRED" }, 422);
+	if (name.length > 100) return c.json({ success: false, code: "INVALID_INPUT" }, 422);
+
+	const endpoint = existingUser ? "sign-in/email" : "sign-up/email";
+	const authHeaders = new Headers(c.req.raw.headers);
+	authHeaders.set("Content-Type", "application/json");
+	authHeaders.delete("content-length");
+	const authRequest = new Request(new URL(`/api/auth/${endpoint}`, c.env.BETTER_AUTH_URL), {
+		method: "POST",
+		headers: authHeaders,
+		body: JSON.stringify(existingUser ? { email, password, callbackURL } : { name, email, password, callbackURL }),
+	});
+	const authResponse = await createAuth(c.env, true).handler(authRequest);
+	const responseHeaders = new Headers(authResponse.headers);
+	responseHeaders.delete("content-length");
+	responseHeaders.delete("content-encoding");
+	if (!authResponse.ok) {
+		return new Response(authResponse.body, { status: authResponse.status, headers: responseHeaders });
+	}
+	responseHeaders.set("Content-Type", "application/json");
+	return new Response(JSON.stringify({ success: true, action: existingUser ? "signed_in" : "verification_required" }), {
+		status: 200,
+		headers: responseHeaders,
+	});
+});
+
 app.on(["GET", "POST"], "/api/auth", (c) => createAuth(c.env, true).handler(c.req.raw));
 app.on(["GET", "POST"], "/api/auth/*", (c) => createAuth(c.env, true).handler(c.req.raw));
 

@@ -54,7 +54,7 @@ export class BootstrapAdmin extends OpenAPIRoute {
 		}
 
 		try {
-			const bootstrapAuth = createAuth(c.env, true);
+			const bootstrapAuth = createAuth(c.env, true, false);
 			const result = await bootstrapAuth.api.signUpEmail({
 				body: {
 					name: body.name,
@@ -65,7 +65,7 @@ export class BootstrapAdmin extends OpenAPIRoute {
 			});
 
 			await c.env.DB.batch([
-				c.env.DB.prepare("UPDATE user SET role = 'admin' WHERE id = ?").bind(result.user.id),
+				c.env.DB.prepare("UPDATE user SET role = 'admin', emailVerified = 1 WHERE id = ?").bind(result.user.id),
 				c.env.DB.prepare("UPDATE auth_admin_bootstrap SET claimed = 1 WHERE id = 1").bind(),
 			]);
 
